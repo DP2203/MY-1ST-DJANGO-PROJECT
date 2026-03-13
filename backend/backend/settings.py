@@ -27,6 +27,10 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
+# Allow local hosts and the test client host when in DEBUG
+if DEBUG:
+    ALLOWED_HOSTS += ['127.0.0.1', 'localhost', 'testserver']
+
 
 # Application definition
 

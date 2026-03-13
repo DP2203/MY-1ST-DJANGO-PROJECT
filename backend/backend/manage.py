@@ -3,6 +3,13 @@
 import os
 import sys
 
+# Ensure the project root (one level up) is on sys.path so imports like
+# 'backend.settings' work even when this script is executed from inside
+# the package directory (e.g. running backend/backend/manage.py).
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
 
 def main():
     """Run administrative tasks."""
